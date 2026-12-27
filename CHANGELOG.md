@@ -1,5 +1,60 @@
 # Changelog
 
+## v0.6.0
+
+Three new skills — `skill-gate`, `guardrail-hooks`, and `research` — and seven existing
+skills hardened from a product-engineering audit and the obra/superpowers review.
+Everything is additive; nothing you configured changes behavior. The set is now 24 skills.
+
+### Upgrade
+
+Plugin install:
+
+```bash
+claude plugin update codex-skills@skills
+```
+
+Symlink install:
+
+```bash
+cd ~/MyProject/SKILLS && git pull && bash hooks/install.sh
+```
+
+The installer links the three new skill directories; it changes nothing else.
+
+### Added
+
+- **`skill-gate`** — the admission test and growth law for this set. A candidate enters
+  only by beating the current skills on a named axis with evidence; decline is the
+  default; the standard ratchets up, never down. Every decline is recorded.
+- **`guardrail-hooks`** — turn a rule into a hook. When a rule must hold on every turn,
+  express it as a hook the harness enforces, not a sentence the model can forget.
+- **`research`** — answer a question you do not already know. Rank the sources, read the
+  one that originates the fact, cross-check the claims the answer depends on, and label
+  each claim verified, inferred, or unknown with a corroboration note.
+
+### Hardened
+
+- **`codex-check`** — triage a REJECT before you act on it: test a rejected finding, let a
+  passing test disprove a deterministic one, keep a race finding as inconclusive, and rate
+  each survivor by impact and likelihood.
+- **`review-changes`** — two probes to run on every change: authority reconciliation (the
+  code acts on the requested value after an authority denied it) and identity correlation
+  (a join on a key that is not stable under concurrent use).
+- **`write-tests`** — two assertions that pass for the wrong reason: a test that stays
+  green with the subject absent, and a pin on one substring of a condition.
+- **`manager`** — a review focus in the task pack: up to five spec-silent input classes,
+  each with its decided behavior and a test.
+- **`target`** — list each scoping decision with its reason and the cost if it is wrong, so
+  the expensive calls are audited first.
+- **`offer-design`** — name the substitute first: the offer competes with the customer's
+  current option, not with nothing.
+- **`release`** — when no digest is readable, verify the serving build by a distinguishing
+  marker, or report the deployment identity as unverified.
+
+The `skill-gate` law, both audits, and the `research` review history are recorded in
+`CODEX-REVIEW.md`.
+
 ## v0.5.0
 
 Three new skills — marketing offers, page performance, store submission — and six
