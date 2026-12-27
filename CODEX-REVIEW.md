@@ -32,6 +32,10 @@ line: SKILL_VERDICT: SOUND or SKILL_VERDICT: NEEDS-WORK"
 any missing thing forces the negative verdict. A unanimous first round says more about the
 question than about the skills. The findings inside it were still worth having.
 
+**Added later under the skill-gate law:** the `research` skill, taken to Codex APPROVE over a
+much longer run with a clean-prompt loop and a four-lens panel. Its story is in
+[The research skill](#the-research-skill) at the end of this file.
+
 ## What changed
 
 - `codex-check` — a redaction rule (`.env`, key material, tokens, customer data never leave
@@ -365,3 +369,104 @@ previous version is not optional.**
 
 Asked which existing skill is most valuable, it named `target`: "disciplined scoping and
 end-to-end execution make every specialized skill more effective."
+
+## The research skill
+
+The set had no skill for the most common task of all: answer a question you do not already
+know, and do not state as fact what you only remember. `context-budget` governs the cost of
+reading a source, `verify-api` confirms a symbol exists in the installed code, and
+`design-decision` records a structural choice — but none of them rank sources, cross-check a
+claim, or separate what you verified from what you inferred and what stays unknown. The
+`skill-gate` law admits a candidate only when it beats the current set on a named axis with
+evidence. The axis here is epistemic discipline for a current or version-specific fact; the
+evidence is the failure it prevents — an answer from stale memory, stated with confidence and
+no source. Boundary check: the three neighbors each own a different task, and the final file
+delegates to all three without reproducing any.
+
+Codex took this skill through far more rounds than any other, and the rounds taught the
+review method as much as they corrected the skill.
+
+**The corroboration note was the first hard part.** Early rounds — including two REJECTs from
+the repository's own Stop-hook gate — kept finding the same class of gap: the note that
+records how well a claim is corroborated did not cover every case. A claim with zero
+supporting sources had no note. "Single source" was ambiguous when the single source was the
+claim's own origin. The fix that held was to make the note a plain count of independent
+supporting sources — two or more, one, or none — and to record a conflict or an interrupted
+search separately, not inside the count.
+
+**The asymptote was a prompt artifact.** For several rounds a manual review loop returned two
+fresh defects per round and never converged. The cause was the prompt: it re-fed every prior
+finding, which primed the reviewer to escalate — to flag a two-item pair as an unlisted
+enumeration, to demand a numeric unit for a budget the skill deliberately leaves to judgment.
+A clean, neutral prompt that judged the file as it stood, with no history, returned crisp real
+defects instead. The lesson generalizes: a reviewer fed its own prior output reviews the
+output, not the file.
+
+**The central repair replaced edge cases with an ordered rule.** A four-lens panel —
+classification, consistency, Simplified Technical English, sibling boundary — run in parallel,
+surfaced the whole tail at once; the classification lens alone listed twenty-two boundary
+cases where two labels or two notes could both apply. The repair was not twenty-two patches.
+It was one ordered, mutually exclusive decision procedure: a claim is unknown when an
+applicable source contradicts it unresolved, or it depends on overdue or unknown evidence, or
+only secondary reporting supports it; otherwise verified if a primary source states it,
+inferred if you reasoned it, unknown if neither. The corroboration note became a parallel
+ordered rule. Ordered rules classify every case the twenty-two described, and the rest.
+
+**A report line that grew a new case each round was a seam, not a series of defects.** The
+instruction to record a check date for a changing fact was patched three times — add "no
+check began", then "the check failed", then a third case — each patch spawning the next. The
+fix was to stop enumerating the reasons: record the date or, failing that, the reason,
+whatever it is. The same move unified every name for an interrupted search under one term, and
+deleted a bridge paragraph that restated section 4.
+
+**The last finding was a false positive, and correcting it meant correcting the prompt, not
+the skill.** With the body clean, the reviewer flagged the skill's `description` as a
+seven-item enumeration that broke the list rule. But the `description` is a trigger string the
+skill loader matches on, not body prose; `store-submit` ships with eight trigger phrases
+there, `offer-design` with seven, and a YAML scalar cannot hold a Markdown list. The review
+prompt had exempted the `description` from the sentence-length rule only; it should have
+exempted the field from every body prose rule, as the whole set already relies on. Corrected,
+and run twice, the verdict was APPROVE both times. The skill was never changed to chase the
+verdict.
+
+### The research field test
+
+The skill was then used on a real question — the one the false positive raised: does the
+current Claude Code limit the length of a skill's `description`? Followed as written, the
+skill produces a report that a naive answer would get wrong.
+
+- The answer: there is no single limit. Two numbers apply, to two different things, from two
+  different sources.
+- Verified, single source: the combined `description` and `when_to_use` text is truncated at
+  1,536 characters in the skill listing. Source: the Claude Code skills page
+  (code.claude.com/docs/en/skills). The page states it as a listing-display cap.
+- Verified, single source: the Agent Skills specification requires `description` to be 1–1024
+  characters. Source: agentskills.io/specification. This is the open format the skills follow.
+- The two do not conflict: one is a Claude Code listing cap on combined text, the other a
+  format-validation limit on `description` alone. A source is primary for the claim it
+  originates — the Claude Code page for the listing cap, the specification for the format
+  limit.
+- Unknown: whether Claude Code itself enforces the 1,024 limit on `description` alone. The
+  Claude Code page does not state it; the specification is a separate source.
+- Discarded: a search snippet claiming a 250-character truncation, not found in the primary
+  page.
+- Incomplete search, recorded: about 9,700 characters of the skills page, and the errors page,
+  were not read under the question's budget.
+
+The naive answer — "the limit is 1024" — states one source's format limit as Claude Code's
+behavior, and hides the 1,536 listing cap entirely. The skill's discipline is what keeps the
+two apart and marks the enforcement question unknown.
+
+Reproduce the final verdict with:
+
+```bash
+codex exec --skip-git-repo-check "$(cat <<'EOF'
+You are an independent reviewer. Review skills/research/SKILL.md against the repository
+standard: Simplified Technical English in the BODY only (25-word sentences, active voice, no
+metaphor, a list per genuine 3+ enumeration, one term per thing, one absolute word); internal
+consistency; sibling-boundary discipline against context-budget, verify-api, design-decision;
+no overclaim. The YAML frontmatter description is a trigger string, exempt from the body prose
+rules. End with one line: CODEX_VERDICT: APPROVE, NEEDS-WORK, or REJECT.
+EOF
+)"
+```

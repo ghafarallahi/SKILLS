@@ -62,6 +62,7 @@ or not anyone remembers them:
 | [`skills/write-tests/SKILL.md`](skills/write-tests/SKILL.md) | Tests proven to fail against the broken code first — otherwise they pass for the wrong reason. |
 | [`skills/verify-api/SKILL.md`](skills/verify-api/SKILL.md) | Read the interface from the installed system — lock file, declarations, `--help` — never from memory. |
 | [`skills/design-decision/SKILL.md`](skills/design-decision/SKILL.md) | Structural choices written down first: alternatives, the deciding constraint, surfaced before any code. |
+| [`skills/research/SKILL.md`](skills/research/SKILL.md) | Answer a question you don't know: go to the source that decides, cross-check what the answer rests on, mark each finding verified / inferred / unknown. |
 | [`skills/offer-design/SKILL.md`](skills/offer-design/SKILL.md) | Hormozi's offer frameworks as honest checklists — marketing work only, every claim sourced, regulated registers win. |
 | [`skills/perf-baseline/SKILL.md`](skills/perf-baseline/SKILL.md) | Page performance measured in a real browser: median of three, immutable baseline, relative thresholds, raw values only. |
 | [`skills/store-submit/SKILL.md`](skills/store-submit/SKILL.md) | App Store and Google Play, agent-prepares / user-decides: builds, listings, derived privacy declarations, dated volatile facts. |
